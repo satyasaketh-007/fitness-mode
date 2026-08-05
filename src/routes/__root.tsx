@@ -89,16 +89,24 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "twitter:card", content: "summary_large_image" },
     ],
     links: [
-      { rel: "stylesheet", href: appCss },
-      { rel: "preconnect", href: "https://fonts.googleapis.com" },
-      { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
-      {
-        rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=DM+Sans:wght@400;500;700&display=swap",
-      },
-      { rel: "icon", href: "/favicon.jpg", type: "image/jpeg" },
-      { property: "og:image", content: "/logo.jpg" },
-    ],
+  { rel: "stylesheet", href: appCss },
+  { rel: "preconnect", href: "https://fonts.googleapis.com" },
+  { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
+  {
+    rel: "stylesheet",
+    href: "https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=DM+Sans:wght@400;500;700&display=swap",
+  },
+
+  // Website favicon
+  { rel: "icon", href: "/favicon.jpg", type: "image/jpeg" },
+
+  // iPhone home screen icon
+  { rel: "apple-touch-icon", href: "/apple-touch-icon.png" },
+
+  // Optional PWA icons
+  { rel: "icon", sizes: "192x192", href: "/icon-192.png" },
+  { rel: "icon", sizes: "512x512", href: "/icon-512.png" },
+],
   }),
   shellComponent: RootShell,
   component: RootComponent,
@@ -128,16 +136,13 @@ const NAV = [
 
 function SiteNav() {
   return (
-    <header className="sticky top-0 z-40 border-b border-border/60 bg-background/95 backdrop-blur-2xl">
+    <header className="sticky top-0 z-40 border-b border-border/70 bg-background/80 backdrop-blur-xl">
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3">
-        <Link to="/" className="flex items-center gap-3 rounded-2xl border border-primary/20 bg-card/85 px-3 py-2 shadow-glow transition-all hover:border-primary/40">
-          <span className="flex h-10 w-10 items-center justify-center rounded-2xl bg-primary text-primary-foreground shadow-glow">
-            <img src="/logo.jpg" alt="FitPulse" className="h-6 w-6 rounded-lg" />
+        <Link to="/" className="flex items-center gap-2">
+          <span className="bg-neon flex size-9 items-center justify-center rounded-xl text-primary-foreground">
+            <img src="/logo.jpg" alt="FitPulse" className="h-6 w-6 rounded" />
           </span>
-          <div>
-            <p className="font-display text-base font-bold tracking-tight">FitPulse</p>
-            <p className="text-[0.65rem] uppercase tracking-[0.24em] text-muted-foreground">Hero Training</p>
-          </div>
+          <span className="font-display text-lg font-bold tracking-tight">FitPulse</span>
         </Link>
         <nav className="flex items-center gap-1">
           {NAV.map(({ to, label, icon: Icon }) => (
@@ -145,7 +150,7 @@ function SiteNav() {
               key={to}
               to={to}
               activeOptions={{ exact: to === "/" }}
-              className="flex items-center gap-2 rounded-2xl px-3 py-2 text-sm font-medium text-muted-foreground transition-all hover:text-foreground data-[status=active]:bg-primary/10 data-[status=active]:text-primary"
+              className="flex items-center gap-2 rounded-xl px-3 py-2 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground data-[status=active]:bg-secondary data-[status=active]:text-foreground"
             >
               <Icon className="size-4" />
               <span className="hidden sm:inline">{label}</span>
