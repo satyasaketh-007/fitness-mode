@@ -12,24 +12,24 @@ const EXERCISE_IMAGE_IDS: Record<string, string> = {
   "Bodyweight Squats": "photo-1517836357463-d25dfeac3438",
   "Knee Push-ups": "photo-1599058917765-a780eda07a3e",
   "Glute Bridges": "photo-1541534741688-6078c6bfb5c5",
-  "Plank": "photo-1594737625785-a6cbdabd333c",
+  Plank: "photo-1594737625785-a6cbdabd333c",
   "Jumping Jacks": "photo-1541534741688-6078c6bfb5c5",
   "Wall Push-ups": "photo-1517836357463-d25dfeac3438",
   "Chair Dips": "photo-1526506118085-60ce8714f8c5",
   "Arm Circles": "photo-1534438327276-14e5300c3a48",
-  "Squats": "photo-1487956382158-bb926046304a",
+  Squats: "photo-1487956382158-bb926046304a",
   "Forward Lunges": "photo-1540497077202-7c8a3999166f",
   "Calf Raises": "photo-1594737625785-a6cbdabd333c",
   "Wall Sit": "photo-1546483875-ad9014c88eba",
   "High Knees": "photo-1540497077202-7c8a3999166f",
   "Regular Push-ups": "photo-1517836357463-d25dfeac3438",
   "Mountain Climbers": "photo-1544367567-0f2fcb009e0b",
-  "Crunches": "photo-1571019613454-1cb2f99b2d8b",
+  Crunches: "photo-1571019613454-1cb2f99b2d8b",
   "Leg Raises": "photo-1596357395217-80de13130e92",
   "Bicycle Crunches": "photo-1607962837359-5e7e89f86776",
   "Superman Hold": "photo-1549060279-7e168fcee0c2",
   "March in Place": "photo-1517130038641-a774d04afb3c",
-  "Stretching": "photo-1584735935682-2f2b69dff9d2",
+  Stretching: "photo-1584735935682-2f2b69dff9d2",
 };
 
 // Use local day images from the `public/exercises` folder when available.
@@ -72,24 +72,24 @@ export const EXERCISE_ASSET_SRC: Record<string, string> = {
   "Bodyweight Squats": bodyweightSquats,
   "Knee Push-ups": kneePushups,
   "Glute Bridges": gluteBridges,
-  "Plank": plankImg,
+  Plank: plankImg,
   "Jumping Jacks": jumpingJacks,
   "Wall Push-ups": wallPushups,
   "Chair Dips": chairDips,
   "Arm Circles": armCircles,
-  "Squats": squatsImg,
+  Squats: squatsImg,
   "Forward Lunges": forwardLunges,
   "Calf Raises": calfRaises,
   "Wall Sit": wallSit,
   "High Knees": highKnees,
   "Regular Push-ups": regularPushups,
   "Mountain Climbers": mountainClimber,
-  "Crunches": crunches,
+  Crunches: crunches,
   "Leg Raises": legRaises,
   "Bicycle Crunches": bicycleCrunches,
   "Superman Hold": supermanHold,
   "March in Place": marchInPlace,
-  "Stretching": stretching,
+  Stretching: stretching,
 };
 
 export function exerciseImage(imageId: string, width = 640, height = 420) {
@@ -399,7 +399,12 @@ export type BadgeDef = {
   id: string;
   name: string;
   description: string;
-  requirement: (stats: { workouts: number; streak: number; xp: number; byTitle: Record<string, number> }) => boolean;
+  requirement: (stats: {
+    workouts: number;
+    streak: number;
+    xp: number;
+    byTitle: Record<string, number>;
+  }) => boolean;
 };
 
 export const BADGES: BadgeDef[] = [
@@ -583,4 +588,3 @@ export const SUPPLEMENTS: Supplement[] = [
     imageSrc: supplementImage("plant"),
   },
 ];
-

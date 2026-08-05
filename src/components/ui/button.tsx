@@ -17,7 +17,8 @@ const buttonVariants = cva(
         ghost: "hover:bg-accent hover:text-accent-foreground",
         link: "text-primary underline-offset-4 hover:underline",
         neon: "bg-neon text-primary-foreground font-semibold shadow-glow hover:brightness-110",
-        emerald: "bg-accent text-accent-foreground font-semibold shadow-glow-accent hover:brightness-110",
+        emerald:
+          "bg-accent text-accent-foreground font-semibold shadow-glow-accent hover:brightness-110",
         streak: "bg-streak-gradient text-streak-foreground font-semibold hover:brightness-110",
         soft: "border border-border bg-secondary/60 text-foreground hover:bg-secondary",
       },

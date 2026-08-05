@@ -1,6 +1,6 @@
 # FitPulse Daily
 
-Build a modern, highly interactive, responsive Web App called "FitPulse" designed for at-home fitness tracking, workout guidance, daily reminders, and nutrition education. 
+Build a modern, highly interactive, responsive Web App called "FitPulse" designed for at-home fitness tracking, workout guidance, daily reminders, and nutrition education.
 
 ### 1. Visual & Tech Stack Requirements
 
@@ -40,7 +40,7 @@ Include a daily view that auto-selects the day's workout based on the real-time 
 
 5. Built-in Rest Timer: Auto-trigger a 45-second countdown modal after completing each set.
 
-*Workout Schedule Data:*
+_Workout Schedule Data:_
 
 - Monday (Chest & Triceps): Push-ups (4 × 12–15), Wide push-ups (3 × 12), Diamond push-ups (3 × 10), Chair dips (3 × 12), Plank (3 × 45–60 sec)
 
@@ -93,4 +93,3 @@ Create a dedicated "Nutrition & Diet" tab featuring high-protein diet tips and a
    - Mass Gainer: High calories, high carbohydrates + protein. Best for hardgainers struggling to gain weight or build size.
 
    - Plant-Based Protein (Pea/Soy/Rice): Hypoallergenic and dairy-free. Best for vegans, vegetarians, or dairy-sensitive individuals.
-

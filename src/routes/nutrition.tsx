@@ -4,7 +4,14 @@ import { Beef, Droplets, Leaf, Moon, Info } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "@/components/ui/table";
 import { SUPPLEMENTS, type Supplement } from "@/lib/fitpulse-data";
 import { cn } from "@/lib/utils";
 
@@ -29,23 +36,21 @@ export const Route = createFileRoute("/nutrition")({
       { property: "og:title", content: "Nutrition & Protein Guide — FitPulse" },
       {
         property: "og:description",
-        content: "Protein targets, veg sources and a whey, casein, mass gainer and plant protein breakdown.",
+        content:
+          "Protein targets, veg sources and a whey, casein, mass gainer and plant protein breakdown.",
       },
     ],
   }),
   component: NutritionPage,
 });
 
-const VEG_SOURCES = [
-  "Dal", "Paneer", "Milk", "Curd", "Soy chunks", "Tofu", "Chickpeas", "Beans",
-];
+const VEG_SOURCES = ["Dal", "Paneer", "Milk", "Curd", "Soy chunks", "Tofu", "Chickpeas", "Beans"];
 
 function goalClass(goal: Supplement["goal"]) {
   if (goal === "Weight gain / bulking") return "bg-streak/20 text-streak";
   if (goal === "Weight loss / cutting") return "bg-primary/20 text-primary";
   return "bg-accent/20 text-accent";
 }
-
 
 function NutritionPage() {
   const [weight, setWeight] = useState(70);
@@ -104,7 +109,10 @@ function NutritionPage() {
         >
           <div className="mt-3 flex flex-wrap gap-2">
             {VEG_SOURCES.map((s) => (
-              <span key={s} className="rounded-full border border-border bg-secondary/60 px-3 py-1 text-xs">
+              <span
+                key={s}
+                className="rounded-full border border-border bg-secondary/60 px-3 py-1 text-xs"
+              >
                 {s}
               </span>
             ))}
@@ -233,11 +241,7 @@ function NutritionPage() {
         <DialogContent className="max-h-[85vh] max-w-md overflow-y-auto border-border bg-card">
           {active ? (
             <div className="relative aspect-[3/2] w-full overflow-hidden rounded-xl">
-              <img
-                src={active.imageSrc}
-                alt={active.name}
-                className="h-full w-full object-cover"
-              />
+              <img src={active.imageSrc} alt={active.name} className="h-full w-full object-cover" />
               <div
                 className={cn(
                   "absolute inset-0 bg-gradient-to-br opacity-70",
@@ -260,14 +264,14 @@ function NutritionPage() {
           </dl>
           <p className="mt-2 flex items-start gap-2 rounded-xl border border-primary/30 bg-primary/10 p-3 text-xs text-primary">
             <Info className="mt-0.5 size-4 shrink-0" />
-            Supplements top up your diet — hit whole-food protein first, and keep water at 3–4 L/day.
+            Supplements top up your diet — hit whole-food protein first, and keep water at 3–4
+            L/day.
           </p>
           <Button variant="soft" onClick={() => setActive(null)}>
             Close
           </Button>
         </DialogContent>
       </Dialog>
-
     </main>
   );
 }
