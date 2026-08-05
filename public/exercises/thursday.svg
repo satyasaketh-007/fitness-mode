@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="760" viewBox="0 0 1200 760">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#f97316"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="760" rx="48" fill="url(#g)"/>
+  <text x="600" y="260" text-anchor="middle" font-family="Inter, sans-serif" font-size="96" fill="#f8fafc" font-weight="700">Thursday</text>
+  <text x="600" y="380" text-anchor="middle" font-family="Inter, sans-serif" font-size="48" fill="#fed7aa">Full Body Burn</text>
+  <path d="M320 520 C360 420 520 420 560 520" stroke="#facc15" stroke-width="32" fill="none" stroke-linecap="round" opacity="0.7"/>
+  <path d="M640 520 C680 420 840 420 880 520" stroke="#38bdf8" stroke-width="32" fill="none" stroke-linecap="round" opacity="0.7"/>
+  <text x="600" y="610" text-anchor="middle" font-family="Inter, sans-serif" font-size="36" fill="#f8fafc">Strength & Cardio</text>
+</svg>

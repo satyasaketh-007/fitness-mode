@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="760" viewBox="0 0 1200 760">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#38bdf8"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="760" rx="48" fill="url(#g)"/>
+  <text x="600" y="260" text-anchor="middle" font-family="Inter, sans-serif" font-size="96" fill="#f8fafc" font-weight="700">Saturday</text>
+  <text x="600" y="380" text-anchor="middle" font-family="Inter, sans-serif" font-size="48" fill="#c7d2fe">Light Cardio</text>
+  <path d="M300 540 Q450 420 600 540 T900 540" stroke="#34d399" stroke-width="28" fill="none" opacity="0.72"/>
+  <path d="M330 520 L420 450 L510 520" stroke="#facc15" stroke-width="24" fill="none" stroke-linecap="round" opacity="0.7"/>
+  <path d="M690 520 L780 450 L870 520" stroke="#f97316" stroke-width="24" fill="none" stroke-linecap="round" opacity="0.7"/>
+  <text x="600" y="620" text-anchor="middle" font-family="Inter, sans-serif" font-size="36" fill="#f8fafc">Move & Recover</text>
+</svg>
