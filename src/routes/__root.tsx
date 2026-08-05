@@ -9,6 +9,7 @@ import {
 } from "@tanstack/react-router";
 import { useEffect, type ReactNode } from "react";
 import { Activity, Apple, CalendarDays, Dumbbell, MessageSquare } from "lucide-react";
+import { Analytics } from "@vercel/analytics/react";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
@@ -173,6 +174,7 @@ function RootComponent() {
         <Outlet />
       </div>
       <Toaster />
+      <Analytics />
     </QueryClientProvider>
   );
 }
