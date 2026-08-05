@@ -79,7 +79,9 @@ export function useFitPulse() {
     function onStorage(e: StorageEvent) {
       if (e.key !== STORAGE_KEY) return;
       try {
-        const next = e.newValue ? ({ ...EMPTY, ...(JSON.parse(e.newValue) as FitPulseState) } as FitPulseState) : EMPTY;
+        const next = e.newValue
+          ? ({ ...EMPTY, ...(JSON.parse(e.newValue) as FitPulseState) } as FitPulseState)
+          : EMPTY;
         setState(next);
       } catch {
         // ignore parse errors
@@ -117,7 +119,11 @@ export function useFitPulse() {
   const completeDay = useCallback((date: string, title: string) => {
     setState((prev) => {
       if (prev.completedDays[date]) return prev;
-      return { ...prev, completedDays: { ...prev.completedDays, [date]: title }, xp: prev.xp + 100 };
+      return {
+        ...prev,
+        completedDays: { ...prev.completedDays, [date]: title },
+        xp: prev.xp + 100,
+      };
     });
   }, []);
 

@@ -25,7 +25,10 @@ export function ProgressRing({
     tone === "accent" ? "text-accent" : tone === "streak" ? "text-streak" : "text-primary";
 
   return (
-    <div className={cn("relative inline-flex items-center justify-center", className)} style={{ width: size, height: size }}>
+    <div
+      className={cn("relative inline-flex items-center justify-center", className)}
+      style={{ width: size, height: size }}
+    >
       <svg width={size} height={size} className="-rotate-90">
         <circle
           cx={size / 2}
@@ -41,7 +44,10 @@ export function ProgressRing({
           r={radius}
           strokeWidth={stroke}
           strokeLinecap="round"
-          className={cn("fill-none transition-[stroke-dashoffset] duration-700 ease-out", toneClass)}
+          className={cn(
+            "fill-none transition-[stroke-dashoffset] duration-700 ease-out",
+            toneClass,
+          )}
           stroke="currentColor"
           strokeDasharray={circumference}
           strokeDashoffset={offset}
@@ -50,7 +56,9 @@ export function ProgressRing({
       <div className="absolute inset-0 flex flex-col items-center justify-center">
         <span className="font-display text-2xl font-bold">{label ?? `${clamped}%`}</span>
         {sublabel ? (
-          <span className="text-[0.65rem] uppercase tracking-widest text-muted-foreground">{sublabel}</span>
+          <span className="text-[0.65rem] uppercase tracking-widest text-muted-foreground">
+            {sublabel}
+          </span>
         ) : null}
       </div>
     </div>

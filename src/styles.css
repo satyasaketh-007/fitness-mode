@@ -51,13 +51,13 @@
   --foreground: oklch(0.96 0.02 260);
   --card: oklch(0.12 0.05 265);
   --card-foreground: oklch(0.96 0.02 260);
-  --popover: oklch(0.10 0.05 265);
+  --popover: oklch(0.1 0.05 265);
   --popover-foreground: oklch(0.96 0.02 260);
   --primary: oklch(0.52 0.34 40);
   --primary-foreground: oklch(0.98 0.01 240);
   --secondary: oklch(0.34 0.12 245);
   --secondary-foreground: oklch(0.96 0.02 260);
-  --muted: oklch(0.30 0.05 260);
+  --muted: oklch(0.3 0.05 260);
   --muted-foreground: oklch(0.74 0.05 260);
   --accent: oklch(0.58 0.22 205);
   --accent-foreground: oklch(0.96 0.01 230);
@@ -76,20 +76,28 @@
   --chart-4: oklch(0.42 0.12 250);
   --chart-5: oklch(0.72 0.22 300);
 
-  --background-pattern: radial-gradient(circle at 14% 14%, rgba(239, 68, 68, 0.18), transparent 14%),
+  --background-pattern:
+    radial-gradient(circle at 14% 14%, rgba(239, 68, 68, 0.18), transparent 14%),
     radial-gradient(circle at 84% 18%, rgba(59, 130, 246, 0.18), transparent 14%),
     radial-gradient(circle at 50% 78%, rgba(14, 165, 233, 0.09), transparent 22%);
-  --gradient-hero: radial-gradient(
+  --gradient-hero:
+    radial-gradient(
       120% 90% at 12% 0%,
       color-mix(in oklab, var(--primary) 50%, transparent),
       transparent 62%
     ),
-    radial-gradient(90% 80% at 95% 10%, color-mix(in oklab, var(--accent) 32%, transparent), transparent 60%);
+    radial-gradient(
+      90% 80% at 95% 10%,
+      color-mix(in oklab, var(--accent) 32%, transparent),
+      transparent 60%
+    );
   --gradient-neon: linear-gradient(120deg, var(--primary), var(--accent));
   --gradient-streak: linear-gradient(120deg, var(--streak), oklch(0.8 0.19 60));
-  --shadow-glow: 0 0 0 1px color-mix(in oklab, var(--primary) 40%, transparent),
+  --shadow-glow:
+    0 0 0 1px color-mix(in oklab, var(--primary) 40%, transparent),
     0 18px 50px -18px color-mix(in oklab, var(--primary) 55%, transparent);
-  --shadow-glow-accent: 0 0 0 1px color-mix(in oklab, var(--accent) 45%, transparent),
+  --shadow-glow-accent:
+    0 0 0 1px color-mix(in oklab, var(--accent) 45%, transparent),
     0 18px 50px -18px color-mix(in oklab, var(--accent) 55%, transparent);
   --shadow-card: 0 20px 45px -30px oklch(0 0 0 / 0.85);
 }

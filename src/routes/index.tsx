@@ -100,7 +100,12 @@ function TodayPage() {
   const isRestDay = selectedDay === 0 || workout.exercises.length === 0;
   const daySets = fp.state.sets[todayKey] ?? {};
 
-  const handleToggleSet = (exerciseId: string, name: string, nextCount: number, completedNow: boolean) => {
+  const handleToggleSet = (
+    exerciseId: string,
+    name: string,
+    nextCount: number,
+    completedNow: boolean,
+  ) => {
     fp.setSetCount(todayKey, exerciseId, nextCount);
     if (completedNow) setRest({ open: true, name });
 
@@ -134,7 +139,12 @@ function TodayPage() {
             </p>
             <div className="mt-6 grid gap-3 sm:grid-cols-3">
               <div className="glass-card flex items-center gap-3 rounded-2xl border border-primary/20 bg-card/90 px-4 py-4 shadow-glow">
-                <Flame className={cn("size-5 text-streak", fp.streak > 0 && "animate-pulse-glow rounded-full")} />
+                <Flame
+                  className={cn(
+                    "size-5 text-streak",
+                    fp.streak > 0 && "animate-pulse-glow rounded-full",
+                  )}
+                />
                 <div>
                   <p className="font-display text-xl font-bold">{fp.streak}-Day</p>
                   <p className="text-[0.65rem] uppercase tracking-widest text-muted-foreground">
@@ -185,22 +195,24 @@ function TodayPage() {
       </section>
 
       <nav className="mb-8 flex gap-2 overflow-x-auto pb-2">
-        {[...WORKOUTS].sort((a, b) => ((a.dayIndex || 7) - (b.dayIndex || 7))).map((w) => (
-          <button
-            key={w.day}
-            type="button"
-            onClick={() => setSelectedDay(w.dayIndex)}
-            className={cn(
-              "min-w-32 shrink-0 rounded-2xl border px-4 py-3 text-left transition-all",
-              selectedDay === w.dayIndex
-                ? "border-transparent bg-secondary shadow-glow"
-                : "border-border bg-card/50 hover:border-primary/60",
-            )}
-          >
-            <p className="font-display text-sm font-bold">{w.day.slice(0, 3)}</p>
-            <p className="text-xs text-muted-foreground">{w.title}</p>
-          </button>
-        ))}
+        {[...WORKOUTS]
+          .sort((a, b) => (a.dayIndex || 7) - (b.dayIndex || 7))
+          .map((w) => (
+            <button
+              key={w.day}
+              type="button"
+              onClick={() => setSelectedDay(w.dayIndex)}
+              className={cn(
+                "min-w-32 shrink-0 rounded-2xl border px-4 py-3 text-left transition-all",
+                selectedDay === w.dayIndex
+                  ? "border-transparent bg-secondary shadow-glow"
+                  : "border-border bg-card/50 hover:border-primary/60",
+              )}
+            >
+              <p className="font-display text-sm font-bold">{w.day.slice(0, 3)}</p>
+              <p className="text-xs text-muted-foreground">{w.title}</p>
+            </button>
+          ))}
       </nav>
 
       {selectedDay !== today.getDay() ? (
@@ -224,7 +236,9 @@ function TodayPage() {
             key={ex.id}
             exercise={ex}
             completedSets={daySets[ex.id] ?? 0}
-            onToggleSet={(next, completedNow) => handleToggleSet(ex.id, ex.name, next, completedNow)}
+            onToggleSet={(next, completedNow) =>
+              handleToggleSet(ex.id, ex.name, next, completedNow)
+            }
             onReset={() => fp.setSetCount(todayKey, ex.id, 0)}
           />
         ))}

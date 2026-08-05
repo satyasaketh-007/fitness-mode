@@ -9,6 +9,7 @@ import {
 } from "@tanstack/react-router";
 import { useEffect, type ReactNode } from "react";
 import { Activity, Apple, CalendarDays, Dumbbell, MessageSquare } from "lucide-react";
+import { Analytics } from "@vercel/analytics/react";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
@@ -89,24 +90,24 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "twitter:card", content: "summary_large_image" },
     ],
     links: [
-  { rel: "stylesheet", href: appCss },
-  { rel: "preconnect", href: "https://fonts.googleapis.com" },
-  { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
-  {
-    rel: "stylesheet",
-    href: "https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=DM+Sans:wght@400;500;700&display=swap",
-  },
+      { rel: "stylesheet", href: appCss },
+      { rel: "preconnect", href: "https://fonts.googleapis.com" },
+      { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
+      {
+        rel: "stylesheet",
+        href: "https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=DM+Sans:wght@400;500;700&display=swap",
+      },
 
-  // Website favicon
-  { rel: "icon", href: "/favicon.jpg", type: "image/jpeg" },
+      // Website favicon
+      { rel: "icon", href: "/favicon.jpg", type: "image/jpeg" },
 
-  // iPhone home screen icon
-  { rel: "apple-touch-icon", href: "/apple-touch-icon.png" },
+      // iPhone home screen icon
+      { rel: "apple-touch-icon", href: "/apple-touch-icon.png" },
 
-  // Optional PWA icons
-  { rel: "icon", sizes: "192x192", href: "/icon-192.png" },
-  { rel: "icon", sizes: "512x512", href: "/icon-512.png" },
-],
+      // Optional PWA icons
+      { rel: "icon", sizes: "192x192", href: "/icon-192.png" },
+      { rel: "icon", sizes: "512x512", href: "/icon-512.png" },
+    ],
   }),
   shellComponent: RootShell,
   component: RootComponent,
@@ -122,6 +123,7 @@ function RootShell({ children }: { children: ReactNode }) {
       </head>
       <body>
         {children}
+        <Analytics />
         <Scripts />
       </body>
     </html>

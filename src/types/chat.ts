@@ -1,4 +1,4 @@
-export type ChatRole = 'user' | 'assistant';
+export type ChatRole = "user" | "assistant";
 
 export interface ChatMessage {
   id: string;
@@ -9,4 +9,4 @@ export interface ChatMessage {
   disliked?: boolean;
 }
 
-export type AIResponseStatus = 'idle' | 'loading' | 'error';
+export type AIResponseStatus = "idle" | "loading" | "error";

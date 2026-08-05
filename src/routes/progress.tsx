@@ -41,9 +41,21 @@ function ProgressPage() {
         </p>
 
         <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          <StatCard icon={<Flame className="size-5 text-streak" />} value={`${fp.streak} days`} label="Current streak" />
-          <StatCard icon={<Trophy className="size-5 text-accent" />} value={String(fp.workouts)} label="Total workouts" />
-          <StatCard icon={<Zap className="size-5 text-primary" />} value={`${fp.state.xp} XP`} label={`Level ${fp.level}`} />
+          <StatCard
+            icon={<Flame className="size-5 text-streak" />}
+            value={`${fp.streak} days`}
+            label="Current streak"
+          />
+          <StatCard
+            icon={<Trophy className="size-5 text-accent" />}
+            value={String(fp.workouts)}
+            label="Total workouts"
+          />
+          <StatCard
+            icon={<Zap className="size-5 text-primary" />}
+            value={`${fp.state.xp} XP`}
+            label={`Level ${fp.level}`}
+          />
           <StatCard
             icon={<Snowflake className="size-5 text-primary" />}
             value={fp.frozenMonths.length ? "In use" : "Ready"}
@@ -85,7 +97,10 @@ function ProgressPage() {
                       <span className="text-muted-foreground">{count}</span>
                     </div>
                     <div className="h-2 overflow-hidden rounded-full bg-secondary">
-                      <div className="bg-neon h-full rounded-full transition-all" style={{ width: `${pct}%` }} />
+                      <div
+                        className="bg-neon h-full rounded-full transition-all"
+                        style={{ width: `${pct}%` }}
+                      />
                     </div>
                   </li>
                 );
@@ -97,7 +112,10 @@ function ProgressPage() {
 
       <section className="mt-10">
         <h2 className="mb-4 font-display text-2xl font-bold">
-          Badges <span className="text-muted-foreground text-base">({unlocked}/{fp.badges.length})</span>
+          Badges{" "}
+          <span className="text-muted-foreground text-base">
+            ({unlocked}/{fp.badges.length})
+          </span>
         </h2>
         <BadgeGrid badges={fp.badges} />
       </section>
@@ -108,7 +126,9 @@ function ProgressPage() {
 function StatCard({ icon, value, label }: { icon: React.ReactNode; value: string; label: string }) {
   return (
     <div className="glass-card flex items-center gap-3 rounded-2xl border border-primary/15 bg-card/95 p-5 shadow-glow">
-      <span className="flex size-10 items-center justify-center rounded-xl bg-secondary/80 text-primary-foreground shadow-sm">{icon}</span>
+      <span className="flex size-10 items-center justify-center rounded-xl bg-secondary/80 text-primary-foreground shadow-sm">
+        {icon}
+      </span>
       <div>
         <p className="font-display text-xl font-bold text-white">{value}</p>
         <p className="text-[0.65rem] uppercase tracking-widest text-muted-foreground">{label}</p>
